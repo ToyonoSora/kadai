@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最新ニュース一覧 (Gemini API利用)</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <h1 class="title">最新ニュース一覧</h1>
+        
+        <div class="category-selection">
+            <label for="category-select">カテゴリを選択:</label>
+            <select id="category-select" v-model="selectedCategory" @change="fetchNews">
+                <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+            </select>
+        </div>
+
+        <div v-if="isLoading" class="loading-message">
+            ニュースを読み込み中です... (Gemini APIタグ付け処理を含むため時間がかかります)
+        </div>
+
+        <div v-else-if="error" class="error-message">
+            エラーが発生しました: {{ error }}
+        </div>
+
+        <ul v-else class="article">
+            <li
+                class="article-item"
+                v-for="(article, index) in articles"
+                :key="index"
+            >
+                <ul class="article-tags">
+                    <li
+                        class="article-tag"
+                        v-for="tag in article.tags"
+                        :key="tag"
+                    >{{ tag }}</li>
+                </ul>
+
+                <h2 class="article-title">
+                    <a :href="article.link" target="_blank">
+                        {{ article.title }}
+                    </a>
+                </h2>
+                <p class="article-description">{{ article.description }}</p>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                categories: ['スポーツ', '政治', '科学'], // 3つ以上のカテゴリ
+                selectedCategory: 'スポーツ', // 初期カテゴリ
+                articles: [],
+                isLoading: false,
+                error: null
+            },
+            mounted() {
+                // ページロード時に初期カテゴリのニュースを取得
+                this.fetchNews();
+            },
+            methods: {
+                async fetchNews() {
+                    this.isLoading = true;
+                    this.error = null;
+                    this.articles = [];
+
+                    try {
+                        // Flaskバックエンドの/get_newsエンドポイントにアクセス
+                        const response = await fetch(`http://127.0.0.1:5000/get_news?category=${this.selectedCategory}`);
+                        
+                        if (!response.ok) {
+                            throw new Error(`HTTPエラー: ${response.status}`);
+                        }
+
+                        const data = await response.json();
+                        
+                        if (data.error) {
+                             throw new Error(data.error);
+                        }
+                        
+                        this.articles = data;
+
+                    } catch (e) {
+                        console.error('ニュース取得エラー:', e);
+                        this.error = 'ニュースの取得またはGemini API処理中にエラーが発生しました。';
+                    } finally {
+                        this.isLoading = false;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

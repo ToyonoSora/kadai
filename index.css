@@ -1,0 +1,101 @@
+/* index.css */
+
+/* --- 全体とタイトルのスタイル --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+.title {
+    margin-left: 10px;
+    font-size: 2em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+}
+
+/* --- カテゴリ選択とローディングメッセージ --- */
+.category-selection {
+    margin: 20px 10px;
+}
+
+#category-select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.loading-message, .error-message {
+    margin: 30px 10px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+/* --- ニュース一覧のスタイル (カード形式) --- */
+.article {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; 
+    list-style: none;
+    padding: 10px;
+}
+
+.article-item {
+    /* 2列表示 */
+    flex: 0 0 calc(50% - 10px); 
+    max-width: calc(50% - 10px); 
+    
+    border-radius: 8px; 
+    padding: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    background-color: #fff; 
+
+    display: flex;
+    flex-direction: column; 
+}
+
+/* --- タグのスタイル --- */
+.article-tags {
+    order: 1; 
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.article-tag {
+    font-size: 12px;
+    margin-right: 8px;
+    padding: 4px 8px;
+    color: #fff;
+    background-color: #6091d3; /* タグの背景色 */
+    border-radius: 4px; 
+    font-weight: bold;
+}
+
+/* --- タイトルと概要のスタイル --- */
+.article-title {
+    order: 2; 
+    margin-bottom: 5px; 
+    margin-top: 5px; 
+}
+
+.article-title a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.article-title a:hover {
+    text-decoration: underline;
+}
+
+.article-description {
+    order: 3; 
+    font-size: 14px;
+    color: #333; 
+    margin-top: 5px;
+}
